@@ -174,13 +174,10 @@ The 32 bit result per event results is made up by a 27 bit time (multiples of 2n
 
 In timestamp mode, the device return characters are streaming without any end of lines. For programs that run continuously and concatenate the data from previous loops, be mindful of the effect on the computer memory for prolonged recordings (you don't want to crash Windows when doing an important experiment).
 
-The event pattern is
+The event pattern for timestamp is
   [no signal] [Signal at Ch 4][Signal at Ch 3][Signal at Ch 2][Signal at Ch 1]  [27-bit timestamp in nanoseconds]
 
 When the count rate gets too high, say >2 Mevents/s there might be issues with buffer overflows and the data received will be corrupted. This rate varies from computer to computer as the rate is still far from the USB 2.0 limit of 480 Mbps. One can further process (eg: calculating correlation) the timestamp data by taking data from the GUI or reading from the generated text file.
-
-The event pattern for timestamp is:
-  [no signal] [Signal at Ch 4][Signal at Ch 3][Signal at Ch 2][Signal at Ch 1]  [27-bit timestamp in nanoseconds]
 
 Note: When there is no signal, the device will flag a no signal character on the event pattern after a period of of 135 and 270 ms. If your integration time is less than that, it is unlikely you will see this flag in the event there is no signal.
 
